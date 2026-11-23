@@ -104,6 +104,9 @@ const sidebars: SidebarsConfig = {
                             ],
                         },
                     ],
+                    Integrations: [
+                        "guides/integrations/gitlab"
+                    ],
                 },
             ],
             Configuration: [
