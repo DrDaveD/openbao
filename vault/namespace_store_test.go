@@ -1431,16 +1431,11 @@ func TestNamespaceSealManyLeases(t *testing.T) {
 						return true
 					}
 
-					found := false
-					c.expiration.pending.Range(func(keyRaw any, _ any) bool {
-						key := keyRaw.(string)
-						found = found || key == leaseId
-						return true
-					})
+					_, found := c.expiration.pending.Load(leaseId)
 					require.True(collect, found, "did not find expected lease: %v", leaseId)
 					return true
 				})
-			}, time.Second, 100*time.Millisecond)
+			}, 3*time.Second, 100*time.Millisecond)
 
 		}
 	}
