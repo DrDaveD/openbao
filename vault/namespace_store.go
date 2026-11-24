@@ -84,7 +84,7 @@ type NamespaceStore struct {
 	// initialization time and persisted throughout the lifetime of the
 	// instance. Entries should not be returned directly but instead be
 	// copied to prevent modification.
-	namespacesByPath     *namespaceTree
+	namespacesByPath     *namespace.Tree
 	namespacesByUUID     map[string]*namespace.Namespace
 	namespacesByAccessor map[string]*namespace.Namespace
 
@@ -111,7 +111,7 @@ func NewNamespaceStore(ctx context.Context, core *Core, logger hclog.Logger) (*N
 		core:                 core,
 		storage:              core.barrier,
 		logger:               logger,
-		namespacesByPath:     newNamespaceTree(nil),
+		namespacesByPath:     namespace.NewTree(nil),
 		namespacesByUUID:     make(map[string]*namespace.Namespace),
 		namespacesByAccessor: make(map[string]*namespace.Namespace),
 		creationDeletionMap:  make(map[string]bool),
@@ -168,7 +168,7 @@ func (ns *NamespaceStore) loadNamespacesLocked(ctx context.Context) error {
 	// invalidation this will pre-allocate enough space to reload everything
 	// as we'll likely be essentially in sync already. However, at startup, this
 	// will mostly just give us space for the root namespace.
-	namespacesByPath := newNamespaceTree(namespace.RootNamespace)
+	namespacesByPath := namespace.NewTree(namespace.RootNamespace)
 	namespacesByUUID := make(map[string]*namespace.Namespace, len(ns.namespacesByUUID)+1)
 	namespacesByAccessor := make(map[string]*namespace.Namespace, len(ns.namespacesByAccessor)+1)
 	namespacesByUUID[namespace.RootNamespaceUUID] = namespace.RootNamespace
@@ -194,7 +194,7 @@ func (ns *NamespaceStore) loadNamespacesLocked(ctx context.Context) error {
 		return err
 	}
 
-	err := namespacesByPath.validate()
+	err := namespacesByPath.Validate()
 	if err != nil {
 		return err
 	}
