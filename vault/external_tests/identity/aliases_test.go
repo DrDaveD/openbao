@@ -71,9 +71,6 @@ func TestIdentityStore_CaseSensitiveEntityAliases(t *testing.T) {
 	// Enable and configure cert auth
 	err = client.Sys().EnableAuthWithOptionsWithContext(t.Context(), "cert", &api.EnableAuthOptions{
 		Type: "cert",
-		Config: api.MountConfigInput{
-			CaseSensitiveAlias: new(true),
-		},
 	})
 	require.NoError(t, err)
 
@@ -225,7 +222,8 @@ func TestIdentityStore_CaseSensitiveGroupAliases(t *testing.T) {
 	require.NoError(t, err)
 
 	// Create group
-	resp, err = client.Logical().WriteWithContext(t.Context(), "identity/group",
+	resp, err = client.Logical().WriteWithContext(
+		t.Context(), "identity/group",
 		map[string]any{
 			"name":     "admins",
 			"policies": []string{"admin"},
@@ -237,7 +235,8 @@ func TestIdentityStore_CaseSensitiveGroupAliases(t *testing.T) {
 	groupId := resp.Data["id"].(string)
 
 	// Create group alias
-	_, err = client.Logical().WriteWithContext(t.Context(), "identity/group-alias",
+	_, err = client.Logical().WriteWithContext(
+		t.Context(), "identity/group-alias",
 		map[string]any{
 			"name":           "jwt-admins",
 			"mount_accessor": jwtAccessor,
