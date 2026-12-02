@@ -15,7 +15,7 @@ import (
 
 func TestEncryptParams(t *testing.T) {
 	rawStr := `
-storage "consul" {
+storage "raft" {
 	api_key = "{{encrypt(foobar)}}"
 }
 
@@ -26,7 +26,7 @@ telemetry {
 `
 
 	finalStr := `
-storage "consul" {
+storage "raft" {
 	api_key = "foobar"
 }
 

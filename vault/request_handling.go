@@ -558,9 +558,6 @@ func (c *Core) CheckToken(ctx context.Context, req *logical.Request, unauth bool
 	if authResults.ACLResults != nil && len(authResults.ACLResults.GrantingPolicies) > 0 {
 		auth.PolicyResults.GrantingPolicies = authResults.ACLResults.GrantingPolicies
 	}
-	if authResults.SentinelResults != nil && len(authResults.SentinelResults.GrantingPolicies) > 0 {
-		auth.PolicyResults.GrantingPolicies = append(auth.PolicyResults.GrantingPolicies, authResults.SentinelResults.GrantingPolicies...)
-	}
 
 	return auth, acl, te, entity, nil
 }

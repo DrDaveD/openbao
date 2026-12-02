@@ -403,9 +403,6 @@ type Core struct {
 	// log level provided by config, CLI flag, or env
 	logLevel string
 
-	// Disables the trace display for Sentinel checks
-	sentinelTraceDisabled bool
-
 	// cachingDisabled indicates whether caches are disabled
 	cachingDisabled bool
 	// Cache stores the actual cache; we always have this but may bypass it if
@@ -694,9 +691,6 @@ type CoreConfig struct {
 	// If any role based quota (LCQ or RLQ) is enabled, don't track lease counts by role
 	ImpreciseLeaseRoleTracking bool
 
-	// Disables the trace display for Sentinel checks
-	DisableSentinelTrace bool
-
 	// Disables the LRU cache on the physical backend
 	DisableCache bool
 
@@ -920,7 +914,6 @@ func CreateCore(conf *CoreConfig) (*Core, error) {
 
 		defaultLeaseTTL:                conf.DefaultLeaseTTL,
 		maxLeaseTTL:                    conf.MaxLeaseTTL,
-		sentinelTraceDisabled:          conf.DisableSentinelTrace,
 		cachingDisabled:                conf.DisableCache,
 		clusterName:                    conf.ClusterName,
 		clusterNetworkLayer:            conf.ClusterNetworkLayer,
@@ -3961,7 +3954,7 @@ func (c *Core) performPolicyChecks(ctx context.Context, acl *policy.ACL, te *log
 	if acl != nil && !opts.Unauth {
 		ret.ACLResults = acl.AllowOperation(ctx, req, false)
 		ret.RootPrivs = ret.ACLResults.RootPrivs
-		// Root is always allowed; skip Sentinel/MFA checks
+		// Root is always allowed; skip MFA checks
 		if ret.ACLResults.IsRoot {
 			ret.Allowed = true
 			return ret
